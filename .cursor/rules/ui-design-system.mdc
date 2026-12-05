@@ -1,0 +1,18 @@
+---
+description: UI, tokens, components, layout shells and motion. Use when creating or editing components, pages, styles, or animations.
+globs: src/components/**,src/app/**/*.tsx,src/styles/**,src/**/*.css
+alwaysApply: false
+---
+# UI / design system
+
+Before building UI, follow the `build-ui-pattern` skill (`.cursor/skills/build-ui-pattern/SKILL.md`) and its references: `tokens.md`, `components.md`, `motion.md`, `layouts.md`.
+
+- Reuse an existing primitive first (search `src/components/ui`). Extend with a cva variant rather than a new component.
+- Colors, radius, shadows, spacing, durations come from tokens (`bg-primary`, `shadow-md`, `rounded-xl`, `duration-200`). Never inline hex.
+- Edit `src/styles/tokens.project.css` for brand changes; never edit `tokens.core.css` per project.
+- Behaviour is a prop or a motion primitive (`<Reveal>`, `<CountUp>`, `<HoverReveal>`, `SiteHeader mode`), not page-level JS or `querySelectorAll`.
+- Overlays (Dialog, Popover, Dropdown, Tooltip, Tabs) wrap accessible headless primitives; keep focus trap, Esc, and aria.
+- Every motion honours `prefers-reduced-motion` (`motion-safe:` / `usePrefersReducedMotion`).
+- Images via `next/image`; heavy widgets via `next/dynamic` on the route that uses them.
+- Page navigation is App Router `<Link>`; never build an ajax HTML loader.
+- Every new/changed component: tests (variants, keyboard, reduced motion) toward the 95% gate, and an updated `docs/components.md` entry in the same change.

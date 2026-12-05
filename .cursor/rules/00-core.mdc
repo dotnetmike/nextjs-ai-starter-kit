@@ -1,0 +1,21 @@
+---
+description: Core project standard — always on. Full detail in AGENTS.md.
+globs:
+alwaysApply: true
+---
+# Core (always applied)
+
+Full standard: @AGENTS.md. Procedures: `.cursor/skills/*/SKILL.md`. If anything here conflicts with AGENTS.md, AGENTS.md wins.
+
+**Pick the instruction set first:** no app yet → `start-new-project`. App exists (`package.json` has `next`, or `src/`/`app/` code) → `maintain-existing-project`: read code and docs first, never re-scaffold, smallest change.
+
+- Next.js latest stable 16.x, **App Router only** (`src/app`, `next/navigation`). Never Pages Router, `getServerSideProps`, or `next/router`.
+- Server Components by default. Add `"use client"` only for state, effects, or event handlers, as low in the tree as possible.
+- TypeScript strict. No `any` without a comment explaining why.
+- Tailwind + CSS-variable tokens + cva components in `src/components/ui`. **Never** add jQuery, AOS, gulp, PHP, Bootstrap CSS/JS, or react-bootstrap.
+- No hardcoded hex colors or ad-hoc shadows in components — use tokens.
+- **Security is required:** OWASP Top 10:2025 + ASVS 5.0.0 Level 2 (see `secure-by-default` skill). RLS on every table, secret key server-only, server-side auth, zod on every input.
+- **Testing is required:** fully automated; ≥ 95% lines/statements/functions/branches (`automated-testing` skill). Never lower thresholds or skip tests.
+- **Docs stay 100% in sync:** every code change updates `README.md` / `docs/*` in the same change (`docs-sync` skill).
+- Read env only through `src/lib/env.ts`. Schema changes only through `supabase/migrations`.
+- pnpm; commit the lockfile. **Done only when** `pnpm lint && pnpm typecheck && pnpm test:coverage && pnpm docs:check` pass (+ `test:e2e` for UI/routes, `db:test` for SQL).

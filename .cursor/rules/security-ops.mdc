@@ -1,0 +1,16 @@
+---
+description: Security (OWASP Top 10:2025, ASVS 5.0.0 L2), headers, env/secrets, supply chain, CI, logging, error pages, deployment. Use when editing config, CI, env, headers, auth, API routes, logging, or error handling.
+globs: next.config.*,src/proxy.ts,src/lib/env.ts,src/lib/logger.ts,src/lib/auth.ts,src/app/api/**,src/server/**,.github/workflows/**,.github/dependabot.yml,src/app/**/error.tsx,src/app/**/not-found.tsx,src/app/global-error.tsx,.env.example,vercel.json,package.json,pnpm-lock.yaml
+alwaysApply: false
+---
+# Security & ops
+
+Follow `secure-by-default` (`.cursor/skills/secure-by-default/SKILL.md`): apply the MUST/NEVER/CHECK items for every OWASP Top 10:2025 category the change touches (`references/owasp-top10-2025.md`) and the standards in `references/standards.md`. Release gate: `production-readiness`.
+
+- Headers in `next.config.ts` per OWASP Secure Headers: CSP, `frame-ancestors 'none'`, HSTS, Referrer-Policy, Permissions-Policy, nosniff, X-Frame-Options. Loosen CSP per origin only, with a comment and a `docs/security.md` entry.
+- New env var → `src/lib/env.ts` schema + `.env.example` + README env table + Vercel env. Only `NEXT_PUBLIC_*` vars are public; never prefix a secret with `NEXT_PUBLIC_`.
+- Never commit `.env*` (except `.env.example`).
+- Supply chain: frozen lockfile, `pnpm audit --prod --audit-level=high`, Dependabot, Actions pinned to commit SHAs, `permissions: contents: read`.
+- CI order: install → lint → typecheck → test:coverage (95% gate) → docs:check → audit → build → e2e → db tests.
+- Log security events with `lib/logger.ts` (JSON, no secrets/PII). Fail closed; error boundaries render styled pages and log once.
+- Keep `next` on latest patched stable; apply security releases promptly.

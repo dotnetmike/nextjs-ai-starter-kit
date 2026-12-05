@@ -1,0 +1,16 @@
+---
+description: Supabase clients, auth, RLS, migrations, Server Actions and data access. Use when touching database, auth, storage, server actions, or route handlers.
+globs: src/lib/supabase/**,src/server/**,src/proxy.ts,src/app/**/actions.ts,src/app/api/**,supabase/**
+alwaysApply: false
+---
+# Supabase & data
+
+Procedure: `connect-supabase-vercel` skill (`.cursor/skills/connect-supabase-vercel/SKILL.md`).
+
+- Browser: `createClient()` from `src/lib/supabase/client.ts` (publishable key). Server: `await createClient()` from `src/lib/supabase/server.ts`. Session refresh: `src/proxy.ts` → `lib/supabase/proxy.ts`.
+- `src/lib/supabase/admin.ts` (secret key) starts with `import "server-only"`; only for webhooks/cron/admin jobs, never on user request paths without an explicit role check.
+- Authorize on the server with `getUser()`/`getClaims()`; never trust `getSession()` alone. Proxy refreshes sessions; it is not the authorization layer.
+- Every new table: migration in `supabase/migrations`, `enable row level security`, explicit select/insert/update/delete policies, a pgTAP test in `supabase/tests`, regenerated types (`supabase gen types`).
+- Server Actions: `"use server"`, zod-parse `FormData`, `requireUser()`, return a typed `{ ok, error, fieldErrors }` result; `revalidatePath`/`revalidateTag` after writes.
+- Storage: private buckets by default, MIME + size limits, signed URLs.
+- Apply `secure-by-default` (A01 access control, A05 injection, A07 auth). Every action/handler gets tests for valid, invalid, unauthenticated, wrong-owner and backend-error paths. Update `docs/database.md` (migrations, tables, policies) and `docs/architecture.md` (routes) in the same change.

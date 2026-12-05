@@ -1,0 +1,10 @@
+---
+description: Tests, coverage gate and documentation files. Use when writing tests, editing test/coverage config, or editing docs.
+globs: src/**/*.test.ts,src/**/*.test.tsx,src/test/**,e2e/**,supabase/tests/**,vitest.config.*,playwright.config.*,docs/**,README.md,scripts/check-docs.mjs
+alwaysApply: false
+---
+# Tests & docs
+
+- Follow `automated-testing` (`.cursor/skills/automated-testing/SKILL.md`). Thresholds stay at 95 for lines, statements, functions, branches. Do not widen `coverage.exclude`, add `v8 ignore`, or `.skip` tests to pass.
+- Test behaviour (roles, text, aria, results), including error, unauthorized and reduced-motion branches.
+- Follow `docs-sync` (`.cursor/skills/docs-sync/SKILL.md`). Inside `<!-- docs:* -->` blocks only inventory items use backticks. Remove stale entries — stale docs fail `pnpm docs:check` just like missing ones.

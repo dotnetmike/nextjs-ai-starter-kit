@@ -1,0 +1,33 @@
+# dependencies
+node_modules/
+.pnpm-store/
+
+# Next.js / build output
+.next/
+out/
+build/
+dist/
+
+# tests
+coverage/
+playwright-report/
+test-results/
+blob-report/
+
+# env files (commit .env.example only)
+.env
+.env*.local
+.env.*
+!.env.example
+
+# Vercel / Supabase local
+.vercel
+supabase/.temp/
+supabase/.branches/
+
+# misc
+*.tsbuildinfo
+next-env.d.ts
+.DS_Store
+Thumbs.db
+*.log
